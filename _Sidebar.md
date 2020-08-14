@@ -1,2 +1,5 @@
-[[Home]]
-Facto Lua Lib Reference
+## [[Home]]
+
+### Facto Lua Lib Reference
+- [[c1]]
+- [[c2]]
