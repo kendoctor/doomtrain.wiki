@@ -30,7 +30,7 @@ A blank class is nothing to do. We need more coding here. First let's give one o
 ### 2.1 Define property members in OneClass.__init
 
 ```lua
-    function Train.__init(name, color, weight)
+    function Train:__init(name, color, weight)
         self.name = name
         self.color = color or "white"
         self.weight = weight
@@ -75,7 +75,7 @@ Here, we have a more straight way to define property members, also with default 
     
     -- if nothing to do here, the property members will hold values which defined in class creation.
     -- here, received a table, which holds values passed from object instancing.
-    function Train.__init(tbl)        
+    function Train:__init(tbl)        
         self.color = tbl.color or "black"  
         -- tbl could hold extra values for extra logics     
     end 
@@ -95,7 +95,7 @@ Normally, property members for storing states of one object, metatable members f
 ### 3.1 Define and implement a method for the class
 
 ```lua
-    function Train.chocho()
+    function Train:chocho()
         print(self.name.."  chocho!")
     end 
 
