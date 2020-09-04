@@ -3,7 +3,7 @@
 ### Doomtrain Lua Library Documentation
 - [Object Orient Programming User Guide](oop.Class_module_usage)
 - [Event Component User Guide](oop.Class_module_usage)
-- [Gui Component User Guide](doc_component_gui.md)
+- [Gui Component User Guide](doc_component_gui)
 
 ### Doomtrain Dev Blog
 
