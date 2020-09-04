@@ -13,8 +13,29 @@
 
 > ## Configuration
 
-> ## Create a basic facto Gui
+> ## Create Gui using GuiFactory service
 
+A service provides functionalities. We can access these services from GameManager which acts as the service container.
+GuiFactory is service for gui management.
+
+Since a gui can be a button LuaElement or a frame LuaElement which has lots of children elements,
+Due to this possible complexity, we use a builder pattern to create gui.
+
+> The parameters of GuiFactory:createBuilder(type, data, options)
+
+Via GuiFactory:createBuilder, it will get a builder. By this builder we can build a complex gui.
+
+1. type  - Gui type is a key related to a Gui Class which is registered in GuiFactory, or a Gui Class derived from AbstractType
+2. data -  data for presentation, editing, collecting via gui fields which can be bond to individual field
+3. options - access extra features which are implemented in specific Gui Class via options 
+
+> The parameters of GuiBuilder:getGui(name, player, root)
+
+Via GuiBuilder:getGui, it will finally create all LuaElements and attach to LuaGui's root
+
+1. name - the name of LuaElement which is encapsulated by Gui Class
+2. player - which player is the owner of this gui.
+3. root - root is constant value which is defined in GuiFactory Class
 
 ```lua
 -- Get game manager which provides services.
@@ -44,9 +65,8 @@ end)
 
 > Get previously created gui or check gui existence.
 
-`on_player_joined_game` event is always triggered when game is loaded from save in multiple play,
- but in single player mode, that's not the case. 
- Before create a gui, we need to check whether the gui already exists.
+`on_player_joined_game` event is always triggered when game is loaded from save.
+ Before creating a gui, we need to check whether the gui already exists.
 
 ```lua
 Event.on(Event.facto.on_player_joined_game, function(e) 
@@ -88,7 +108,55 @@ Event.on(Event.facto.on_player_joined_game, function(e)
 end)
 ```
 
+> Create a container gui
 
+If gui is a container type, we can use gui:add method adding a child gui. 
+
+> The parameters of GuiBuilder:add(name, type, options)
+
+1. name - name of the LuaElement
+2. type - the unique key of Gui Class for GuiFactory type registration.
+3. options - for extra features configuration
+
+```lua
+Event.on(Event.facto.on_player_joined_game, function(e) 
+    local player = game.get_player(e.player_index)
+    -- Get the previously created gui if exists
+    local sidebar = GuiFactory:getGui("sidebar", player, GuiFactory.ROOT_LEFT, function(factory)
+        return factory:createBuilder("panel", {}, { caption = "hello world" } )
+            :add("my_text_field", "text")
+            :add("my_button", "button", { caption = "Confirm" } )
+    end)    
+end)
+```
+
+> ## Add event handlers
+
+Comparing to factorio traditional way, event handlers should be added at control initialization stage or on_load stage,
+here, we could add event handlers at control runtime.
+But, we need to obey some rules for how to define event handler.
+
+> Note: Event handler should have no upvalues or only one upvalue which is **_ENV**.
+
+via GuiBuilder:onclick, we could add handlers which will be invoked when gui elements clicked.
+
+```lua
+Event.on(Event.facto.on_player_joined_game, function(e) 
+    local player = game.get_player(e.player_index)
+    -- Get the previously created gui if exists
+    local popup = GuiFactory:getGui("popup", player, GuiFactory.ROOT_SCREEN, function(factory)
+        -- panel is a type mapping to frame type LuaElement
+        return factory:createBuilder("panel", {}, { caption = "hello world" } )
+        :add("my_button", "button", { caption = "Move" } )
+        :onclick(function(gui, target, player) 
+            game.print(target.name)
+            game.print(player.name)
+            gui:move(300,300) -- frame which is a child of screen root could use move method.
+        end)
+    end)    
+    popup:center()
+end)
+```
 
 ```lua
     ...
