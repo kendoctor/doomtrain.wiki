@@ -236,3 +236,7 @@ It seems there's no benefit from this pattern. Ok, let's see more examples.
 ## Data validating
 
 ## Extend your own Gui type
+
+
+builder only responsible for object building process, when instance created, the builder's job is done
+factory responsible for management instances
