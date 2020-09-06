@@ -190,7 +190,164 @@ assert(getmetatable(b) == Bus)
 assert(getmetatable(t) == Train)
 ```
 
-## Terms and conception
+> ### Builder Pattern
+
+```lua
+local Class = require("facto.class")
+
+local Body = Class.create()
+function Body:__constructor(color)
+    self.color = color
+end 
+
+local Wheel = Class.create()
+
+local Engine = Class.create()
+function Engine:__constructor(power)
+    self.power = power
+end 
+
+local Car = Class.create()
+function Car:__constructor(body, engine, wheels)
+    self.body = body
+    self.engine = engine
+    self.wheels = wheels or {}
+end 
+
+function Car:__tostring()
+    return string.format("Car color(%s), engine power(%s) with %d wheels", self.body.color, self.engine.power, #self.wheels)
+end 
+
+local CarBuilder = Class.create()
+
+function CarBuilder:__constructor()
+    self:reset()
+end 
+
+function CarBuilder:reset(body, engine, wheels)
+    self.body = nil
+    self.engine = nil
+    self.wheels = {}
+end 
+
+function CarBuilder:addBody(color)
+    self.body = Body(color)
+    return self
+end 
+
+function CarBuilder:addEngine(power)
+    self.engine = Engine(power)
+    return self
+end 
+
+function CarBuilder:addWheel()
+    table.insert(self.wheels, Wheel())
+    return self
+end 
+
+function CarBuilder:getCar()
+    if self.body == nil then error("A car should have one body") end 
+    if self.engine == nil then error("A car should have one engine") end 
+    if #self.wheels < 3 then error("A car should have at least 3 wheels") end 
+    local new_car = Car(self.body, self.engine, self.wheels)
+    self:reset()
+    return new_car
+end 
+
+local car = CarBuilder()
+    :addBody("white")
+    :addEngine("1.34BHP")
+    :addWheel()
+    :addWheel()
+    :addWheel()
+    :getCar()
+print(car)
+```
+
+> ## Prototype Pattern
+
+```lua
+local Class = require("facto.class")
+local Prototype = Class.create()
+
+function Prototype:clone()
+    local class = getmetatable(self)
+    return class()
+end 
+
+local Chest = Class.extend({}, Prototype)
+
+function Chest:__constructor()
+    self.name = "steel-chest"
+    self.minable = true
+    self.destructible = true
+    self.inventory = { "wood", "coal", "iron" }
+end 
+
+function Chest:__tostring()
+    return string.format("Chest: name(%s), minable(%s), destructible(%s), %d items in inventory", self.name, tostring(self.minable), tostring(self.destructible), #self.inventory)
+end 
+
+local Car = Class.extend({}, Prototype)
+
+function Car:__constructor()
+    self.color = "white"
+    self.speed = 10
+    self.inventory = { "ammo", "pistol" }
+end
+
+function Car:__tostring()
+    return string.format("Car: color(%s), speed(%s), %d items in inventory", self.color, self.speed, #self.inventory)
+end 
+
+local chest_prototype = Chest()
+local car_prototype = Car()
+
+local cloned_chest = chest_prototype:clone()
+local cloned_car = car_prototype:clone()
+print(cloned_chest)
+print(cloned_car)
+
+```
+> Using prototype manager to centralize cloning
+
+```lua
+local PrototypeManager = Class.create()
+
+function PrototypeManager:__constructor()
+    self.prototypes = {}
+    self:setup()
+end 
+
+function PrototypeManager:registerPrototype(prototype_name, class)
+    if self.prototypes[prototype_name] == nil then 
+        self.prototypes[prototype_name] = class()
+    end 
+end 
+
+function PrototypeManager:getPrototype(prototype_name)
+    return self.prototypes[prototype_name]
+end 
+
+function PrototypeManager:setup()
+    self:registerPrototype("chest", Chest)
+    self:registerPrototype("car", Car)
+end 
+
+function PrototypeManager:clone(prototype_name)
+    local prototype = self:getPrototype(prototype_name)
+    if prototype == nil then error("Invalid prototype") end 
+    return prototype:clone()
+end
+
+local Pm = PrototypeManager()
+local car, chest = Pm:clone("car"), Pm:clone("chest")
+print(car, chest)
+
+```
+
+
+> ## Terms and conception
 
 > **Property Members** - these members could have different values in instances of  Class
 
