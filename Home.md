@@ -1,32 +1,26 @@
-# Welcome to the Doomtrain WiKi
+> Welcome to the Doomtrain WiKi
 
-## section1
+> ## Game Manager User Guide
 
-some description
+> Features
 
-* oop.Class module
-* list2
-* list3
+1. one
+2. two
 
-```lua
-local train = Class.create()
-print(tostring(train))
-```
+> ## Object Oriented Programming User Guide
 
-## section2
+> ## Event Component User Guide
 
+> ## Gui Component User Guide
 
--- control.lua
---- control initialization stage 
---- these handlers will be registered before on_init, and on_load
---- do i need to serialize them ? since they will be registered both new game or load a save 
-Event.on(...)
-Event.on(...)
-Event.on(...)
+> ## License
 
-token
-remove should use token
+(The MIT License)
 
-Event.on(joined, function()
-    -- if listen here, every time, player rejoined, where add a new listen
-end)
+Copyright (c) 2020 kendoctor kendoctorcg@gmail.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

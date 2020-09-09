@@ -1,6 +1,7 @@
 ## [[Home]]
 
 ### Facto Library Documentation
+- [[Game Manager User Guide]]
 - [Object Orient Programming User Guide](doc_component_oop)
 - [Event Component User Guide](doc_component_event)
 - [Gui Component User Guide](doc_component_gui)
